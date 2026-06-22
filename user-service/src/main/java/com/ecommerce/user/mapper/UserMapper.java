@@ -16,6 +16,7 @@ import java.util.List;
 public interface UserMapper {
 
     UserProfileDto toUserProfileDto(UserProfile userProfile);
+    UserProfile toUserProfile(UserProfileDto userProfileDto);
     List<UserProfileDto> toUserProfileDtoList(List<UserProfile> userProfiles);
 
     AddressDto toAddressDto(Address address);
