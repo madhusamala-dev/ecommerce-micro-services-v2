@@ -32,10 +32,11 @@ public class UserService {
 
     @Transactional
     public ApiResponse<UserProfileDto> createProfile(UserProfileDto userProfileDto) {
-        log.info("{} :: Creating profile for userId: {}, email: {}", getClass().getSimpleName(), userProfile.getId(), userProfile.getEmail());
+        log.info("{} :: Creating profile for userId: {}, email: {}", getClass().getSimpleName(), userProfileDto
+                .getId(), userProfileDto.getEmail());
 
         if (userProfileRepository.existsByEmail(userProfileDto.getEmail())) {
-            log.warn("{} :: Profile already exists for email: {}", getClass().getSimpleName(), userProfile.getEmail());
+            log.warn("{} :: Profile already exists for email: {}", getClass().getSimpleName(), userProfileDto.getEmail());
             throw new BusinessException("Profile already exists for this email");
         }
         UserProfile userProfile = userMapper.toUserProfile(userProfileDto);
