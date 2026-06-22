@@ -35,15 +35,7 @@ public class AuthController {
         return ResponseEntity.ok(response);
     }
 
-    @PostMapping("/complete-signup")
-    public ResponseEntity<ApiResponse<AuthResponse>> completeSignup(
-            @Valid @RequestBody SignupRequest request) {
-        log.info("{} :: Received complete signup request for email: {}", getClass().getSimpleName(), request.getEmail());
-        ApiResponse<AuthResponse> response = authService.completeSignup(request);
-        log.info("{} :: Complete signup successful for email: {}", getClass().getSimpleName(), request.getEmail());
-        return ResponseEntity.status(HttpStatus.CREATED)
-                .body(response);
-    }
+  
 
     @PostMapping("/login")
     public ResponseEntity<ApiResponse<AuthResponse>> login(
