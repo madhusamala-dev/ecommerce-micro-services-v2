@@ -35,7 +35,7 @@ public class AuthController {
         return ResponseEntity.ok(response);
     }
 
-  
+
 
     @PostMapping("/login")
     public ResponseEntity<ApiResponse<AuthResponse>> login(

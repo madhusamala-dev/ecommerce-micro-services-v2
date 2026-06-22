@@ -35,7 +35,7 @@ public class UserService {
         log.info("{} :: Creating profile for userId: {}, email: {}", getClass().getSimpleName(), userProfile.getId(), userProfile.getEmail());
 
         if (userProfileRepository.existsByEmail(userProfile.getEmail())) {
-            log.warn("{} :: Profile already exists for email: {}", getClass().getSimpleName(), email);
+            log.warn("{} :: Profile already exists for email: {}", getClass().getSimpleName(), userProfile.getEmail());
             throw new BusinessException("Profile already exists for this email");
         }
 
